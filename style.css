@@ -1,0 +1,364 @@
+/* Variables y Reset Básico */
+:root {
+    --color-primary: #1e8449; /* Verde Oscuro Ecológico */
+    --color-secondary: #f4d03f; /* Amarillo de la Tierra */
+    --color-background: #fdfefe;
+    --color-text: #333333;
+    --color-light: #ecf0f1;
+    --color-error: #e74c3c;
+    --color-success: #2ecc71;
+    --font-family: 'Inter', sans-serif;
+    --border-radius: 8px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ------------------------------------- */
+/* Estilos del Encabezado (Header) y Navegación */
+/* ------------------------------------- */
+header {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-secondary);
+}
+
+.nav-menu {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    transition: background-color 0.3s, border-radius 0.3s;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+}
+
+.nav-link:hover, .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Menú Hamburguesa (Solo Móvil) - No se usa, pero se mantiene para futuros cambios */
+.menu-toggle {
+    display: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: white;
+}
+
+/* ------------------------------------- */
+/* Estilos de Contenido Principal (Main) */
+/* ------------------------------------- */
+main {
+    flex-grow: 1;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.section {
+    display: none; /* Ocultar todas las secciones por defecto */
+    animation: fadeIn 0.5s ease-out;
+}
+
+.section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------------------------- */
+/* HOME - Estilos de la Sección de Inicio */
+/* ------------------------------------- */
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 3rem 0;
+    background-color: var(--color-background);
+    border-radius: var(--border-radius);
+    margin-bottom: 2rem;
+}
+
+.hero-section h1 {
+    color: var(--color-primary);
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.hero-section p {
+    max-width: 800px;
+    margin-bottom: 1.5rem;
+    font-size: 1.1rem;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background-color: white;
+    border: 1px solid var(--color-light);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    /* Placeholder para imagen de ejemplo */
+    background-color: var(--color-primary);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.product-card h3 {
+    padding: 1rem;
+    font-size: 1.2rem;
+    color: var(--color-primary);
+}
+
+
+/* ------------------------------------- */
+/* Estilos de Formularios (Login, Buzón) */
+/* ------------------------------------- */
+.form-container {
+    background-color: white;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    max-width: 800px;
+    margin: 2rem auto;
+}
+
+.form-container h2 {
+    color: var(--color-primary);
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--color-secondary);
+    padding-bottom: 0.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.form-group input:not([type="radio"]):not([type="checkbox"]), 
+.form-group textarea, 
+.form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #bdc3c7;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(30, 132, 73, 0.2);
+    outline: none;
+}
+
+.form-group textarea {
+    min-height: 100px;
+}
+
+/* Validación de Errores */
+.error-message {
+    color: var(--color-error);
+    font-size: 0.85rem;
+    margin-top: 0.2rem;
+    display: none;
+}
+
+/* Botón de Enviar/Acción */
+.btn-submit {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    width: 100%;
+}
+
+.btn-submit:hover {
+    background-color: #1a713f;
+    transform: translateY(-2px);
+}
+
+/* Alertas de Mensaje (custom, no alert()) */
+.message-box {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    display: none;
+}
+
+.message-box.success {
+    background-color: #d1e7dd;
+    color: var(--color-success);
+    border: 1px solid var(--color-success);
+}
+
+.message-box.error {
+    background-color: #f8d7da;
+    color: var(--color-error);
+    border: 1px solid var(--color-error);
+}
+
+/* Estilos Específicos del Buzón de Empleo */
+.buzon-fieldset {
+    border: 1px solid #ccc;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border-radius: var(--border-radius);
+}
+
+.buzon-fieldset legend {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    padding: 0 10px;
+}
+
+.grid-2-cols {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+}
+
+/* Previsualización de Foto */
+#photo-preview-container {
+    text-align: center;
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 2px dashed #ccc;
+    border-radius: var(--border-radius);
+    background-color: var(--color-light);
+}
+#photo-preview {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--color-primary);
+    margin-bottom: 0.5rem;
+    display: none;
+}
+
+/* ------------------------------------- */
+/* Estilos del Pie de Página (Footer) */
+/* ------------------------------------- */
+footer {
+    margin-top: auto; /* Empuja el footer hacia abajo */
+    background-color: var(--color-primary);
+    color: var(--color-light);
+    text-align: center;
+    padding: 1.5rem;
+}
+
+/* ------------------------------------- */
+/* RESPONSIVE DESIGN (Media Query) */
+/* ------------------------------------- */
+@media (min-width: 768px) {
+    .grid-2-cols {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .header-content {
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        width: 100%;
+        text-align: center;
+        margin-bottom: 1rem;
+        font-size: 2rem;
+    }
+
+    /* Reorganización simple para el menú: se apila */
+    .nav-menu {
+        flex-direction: column;
+        width: 100%;
+        gap: 5px;
+    }
+    
+    .nav-link {
+        text-align: center;
+        width: 100%;
+        padding: 0.75rem 0;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .form-container {
+        padding: 1rem;
+        margin: 1rem auto;
+    }
+}

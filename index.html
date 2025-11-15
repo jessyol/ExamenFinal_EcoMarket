@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoMarket - Productos Naturales y Ecológicos</title>
+    <!-- Enlazamos la fuente Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Enlazamos la hoja de estilos externa -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===================================== -->
+    <!-- ENCABEZADO (HEADER) -->
+    <!-- ===================================== -->
+    <header>
+        <div class="header-content">
+            <span class="logo">EcoMarket</span>
+            <nav class="nav-menu">
+                <!-- Los enlaces usan JS para cambiar la sección activa -->
+                <a class="nav-link active" data-section="home">INICIO</a>
+                <a class="nav-link" data-section="login">LOGIN</a>
+                <a class="nav-link" data-section="buzon">BUZÓN DE EMPLEO</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================================== -->
+    <!-- CUERPO PRINCIPAL (MAIN CONTENT) -->
+    <!-- ===================================== -->
+    <main>
+
+        <!-- ------------------------------------- -->
+        <!-- SECCIÓN 1: INICIO -->
+        <!-- ------------------------------------- -->
+        <section id="home-section" class="section active">
+            <div class="hero-section">
+                <h1>Tu Destino para lo Natural y Ecológico</h1>
+                <p>En EcoMarket, creemos en la armonía con la naturaleza. Ofrecemos productos frescos, orgánicos y sostenibles que benefician tu salud y la del planeta. ¡Únete al movimiento verde!</p>
+                <div style="margin-top: 20px;">
+                    <!-- Placeholder de Imagen de Ejemplo -->
+                    <img src="imagenes/organico.jpg" alt="Productos Naturales y Ecológicos" style="max-width: 100%; height: auto; border-radius: var(--border-radius); box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+                </div>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card">
+                    <img src="imagenes/vegetales organicos.jpg" alt="Vegetales Orgánicos">
+                    <h3>Vegetales Orgánicos</h3>
+                </div>
+                <div class="product-card">
+                    <img src="imagenes/cuidado personal.jpg" alt="Cuidado Personal">
+                    <h3>Cuidado Personal Natural</h3>
+                </div>
+                <div class="product-card">
+                    <img src="imagenes/granos y semillas.jpg" alt="Granos y Semillas">
+                    <h3>Granos y Semillas</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- ------------------------------------- -->
+        <!-- SECCIÓN 2: LOGIN -->
+        <!-- ------------------------------------- -->
+        <section id="login-section" class="section">
+            <div class="form-container">
+                <h2>Acceso de Usuarios</h2>
+                <div id="login-message" class="message-box"></div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">Correo Electrónico:</label>
+                        <input type="email" id="login-email" name="email" required>
+                        <p id="error-login-email" class="error-message">Ingrese un correo válido.</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Contraseña:</label>
+                        <input type="password" id="login-password" name="password" required minlength="6">
+                        <p id="error-login-password" class="error-message">La contraseña debe tener al menos 6 caracteres.</p>
+                    </div>
+                    <button type="submit" class="btn-submit">Iniciar Sesión</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ------------------------------------- -->
+        <!-- SECCIÓN 3: BUZÓN DE EMPLEO -->
+        <!-- ------------------------------------- -->
+        <section id="buzon-section" class="section">
+            <div class="form-container">
+                <h2>Formulario de Solicitud de Empleo</h2>
+                <div id="buzon-message" class="message-box"></div>
+                
+                <form id="buzon-form">
+                    
+                    <!-- DATOS PERSONALES -->
+                    <fieldset class="buzon-fieldset">
+                        <legend>Datos Personales</legend>
+                        <div class="grid-2-cols">
+                            <div class="form-group">
+                                <label for="buzon-nombre">Nombre Completo (1 Nombre mínimo):</label>
+                                <input type="text" id="buzon-nombre" name="nombre" required>
+                                <p id="error-buzon-nombre" class="error-message">Este campo es obligatorio y solo debe contener letras.</p>
+                            </div>
+                            <div class="form-group">
+                                <label for="buzon-edad">Edad:</label>
+                                <input type="number" id="buzon-edad" name="edad" required min="18" max="99">
+                                <p id="error-buzon-edad" class="error-message">Debe ser mayor de 18 años.</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="buzon-direccion">Dirección Completa:</label>
+                            <input type="text" id="buzon-direccion" name="direccion" required>
+                            <p id="error-buzon-direccion" class="error-message">La dirección es obligatoria.</p>
+                        </div>
+                        
+                        <!-- Carga de Fotografía -->
+                        <div class="form-group">
+                            <label for="buzon-foto">Cargar Fotografía (JPG/PNG):</label>
+                            <input type="file" id="buzon-foto" name="foto" accept="image/png, image/jpeg">
+                            <div id="photo-preview-container">
+                                <img id="photo-preview" src="#" alt="Vista previa de la foto" style="display: none;">
+                                <p id="photo-placeholder">Aquí aparecerá la vista previa de tu foto</p>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!-- INFORMACIÓN ADICIONAL -->
+                    <fieldset class="buzon-fieldset">
+                        <legend>Información Familiar y Actividades</legend>
+                        <div class="form-group">
+                            <label for="buzon-familiares">Información de Familiares (Nombres, parentesco, ocupación):</label>
+                            <textarea id="buzon-familiares" name="familiares"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="buzon-actividades">Actividades/Hobbies:</label>
+                            <textarea id="buzon-actividades" name="actividades"></textarea>
+                        </div>
+                    </fieldset>
+
+                    <!-- ESTUDIOS Y TRABAJOS -->
+                    <fieldset class="buzon-fieldset">
+                        <legend>Historial Educativo y Laboral</legend>
+                        <div class="form-group">
+                            <label for="buzon-estudios">Estudios Realizados (Nivel, institución, fechas):</label>
+                            <textarea id="buzon-estudios" name="estudios" required></textarea>
+                            <p id="error-buzon-estudios" class="error-message">Los estudios realizados son obligatorios.</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="buzon-trabajos">Trabajos Realizados (Empresa, puesto, período):</label>
+                            <textarea id="buzon-trabajos" name="trabajos" required></textarea>
+                            <p id="error-buzon-trabajos" class="error-message">El historial de trabajo es obligatorio.</p>
+                        </div>
+                    </fieldset>
+
+                    <!-- REFERENCIAS -->
+                    <fieldset class="buzon-fieldset">
+                        <legend>Referencias</legend>
+                        <div class="form-group">
+                            <label for="buzon-ref-laborales">Referencias Laborales (Nombre, empresa, teléfono):</label>
+                            <textarea id="buzon-ref-laborales" name="ref-laborales"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="buzon-ref-personales">Referencias Personales (Nombre, relación, teléfono):</label>
+                            <textarea id="buzon-ref-personales" name="ref-personales"></textarea>
+                        </div>
+                    </fieldset>
+                    
+                    <!-- ÁREA DE INTERÉS -->
+                    <fieldset class="buzon-fieldset">
+                        <legend>Área de Interés</legend>
+                        <div class="form-group">
+                            <label for="buzon-area-interes">Área de Interés para el Empleo:</label>
+                            <select id="buzon-area-interes" name="area-interes" required>
+                                <option value="">Seleccione un área</option>
+                                <option value="ventas">Ventas y Atención al Cliente</option>
+                                <option value="logistica">Logística y Almacén</option>
+                                <option value="administracion">Administración</option>
+                                <option value="produccion">Producción de Alimentos</option>
+                            </select>
+                            <p id="error-buzon-area-interes" class="error-message">Debe seleccionar un área de interés.</p>
+                        </div>
+                    </fieldset>
+
+                    <button type="submit" class="btn-submit">Enviar Solicitud de Empleo</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================== -->
+    <!-- PIE DE PÁGINA (FOOTER) -->
+    <!-- ===================================== -->
+    <footer>
+        &copy; 2024 EcoMarket. Todos los derechos reservados. | Productos Naturales y Sostenibles.
+    </footer>
+
+    <!-- Enlazamos el archivo de lógica JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
